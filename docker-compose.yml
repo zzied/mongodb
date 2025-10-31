@@ -1,0 +1,16 @@
+services:
+  mongodb:
+    image: mongo:latest # Ou spécifiez une version précise, comme mongo:6.0
+    container_name: mongodb_container
+    ports:
+      - "27017:27017" # Mapping entre Port de la machine hôte : Port du conteneur
+    volumes:
+      - mongodb_data:/data/db # Persister les données le répertoire
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin_user
+      MONGO_INITDB_ROOT_PASSWORD: zied_password
+    restart: unless-stopped # Politique de redémarrage du conteneur
+
+volumes:
+  mongodb_data:
+    driver: local
